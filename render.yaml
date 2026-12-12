@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: talkisam
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev --include=optional && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24.24.0"
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_DB
+        value: talkisam
+      - key: MONGODB_URI
+        sync: false
